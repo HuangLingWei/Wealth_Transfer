@@ -10,6 +10,7 @@
 
 - **正式線上展示**：[https://wealth-transfer.cjhang.com/](https://wealth-transfer.cjhang.com/)
 - **瀏覽器即時驗算頁**：[https://wealth-transfer.cjhang.com/verify](https://wealth-transfer.cjhang.com/verify)
+- **顧問後台 Dashboard**：[https://huanglingwei.github.io/Wealth_Transfer/dashboard/](https://huanglingwei.github.io/Wealth_Transfer/dashboard/)
 
 ---
 
