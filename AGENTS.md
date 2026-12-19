@@ -20,7 +20,7 @@
 | 編修簡報大綱、Demo 影片腳本、分工矩陣或填入真實試用回饋 | `docs/05-Demo展示與團隊分工紀錄.md` | 對齊 7 頁簡報、4 分鐘錄影分鏡、雙開發者分工與三層備援 SOP |
 | 檢視或更新 1 頁系統邊界說明與 5 張關鍵截圖規格 | `docs/06-系統邊界說明與關鍵截圖.md` | 明確揭露資料風險、5 大錯誤／缺件情境與非執業法律意見邊界 |
 | 查閱完整定案系統規格（含已決策之設計取捨） | `docs/superpowers/specs/2026-12-06-wealth-transfer-demo-design.md` | 衝突時以此份已核准規格書為最終依據 |
-| 修改顧問後台 Dashboard（`/dashboard/`）的頁面、樣式或互動 | `dashboard-src/README.md` | 了解 17 個分頁結構、建置指令與自動部署方式 |
+| 修改顧問後台 Dashboard（`/dashboard/`）的頁面、樣式或互動 | `dashboard-src/README.md` | 了解 16 個分頁結構、建置指令與自動部署方式 |
 
 ## 3. 專案架構與「唯一正確修改位置」地圖（Single Source of Truth）
 本網站採「**資料源（`cases/`、`agents/`）→ 確定性檢核發布 → 純靜態前端（`site/`）**」單向資料流。請務必在正確位置修改：

@@ -20,7 +20,6 @@ export const ROUTES = [
   { group: '資料與驗證', path: 'market', title: '市場數據', ico: '▲', load: () => import('./pages/market.js') },
   { group: '資料與驗證', path: 'sources', title: '法源索引', ico: '§', load: () => import('./pages/sources.js') },
   { group: '資料與驗證', path: 'tests', title: '規則驗算測試', ico: '✓', load: () => import('./pages/tests.js') },
-  { group: '系統', path: 'compare', title: '版本差異對照', ico: '≠', load: () => import('./pages/compare.js') },
   { group: '系統', path: 'settings', title: '設定與關於', ico: '⚙', load: () => import('./pages/settings.js') }
 ];
 
@@ -42,7 +41,7 @@ const TOPNAV = [
   { path: 'audit' },
   { path: 'sandbox' },
   { label: '工作台', items: ['reserved', 'dispatch', 'personal', 'intake', 'batches', 'review'] },
-  { label: '⋯', aria: '更多頁面', items: ['blueprint', 'market', 'sources', 'tests', 'compare', 'settings'] }
+  { label: '⋯', aria: '更多頁面', items: ['blueprint', 'market', 'sources', 'tests', 'settings'] }
 ];
 const byPath = p => ROUTES.find(r => r.path === p);
 let openMenu = null;
