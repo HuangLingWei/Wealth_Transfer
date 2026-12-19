@@ -23,10 +23,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 簽出程式碼
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: 設定 Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -53,7 +53,7 @@ jobs:
           cp -r dashboard-src/dist/. _pages/dashboard/
 
       - name: 設定 Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # 與原本「Deploy from a branch」相同的 Jekyll 處理，網址與行為保持一致
       - name: 以 Jekyll 產生網站
@@ -63,7 +63,7 @@ jobs:
           destination: ./_site
 
       - name: 上傳發布內容
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
 
   deploy:
     needs: build
@@ -74,4 +74,4 @@ jobs:
     steps:
       - name: 發布到 GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
