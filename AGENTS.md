@@ -66,7 +66,7 @@ python -m http.server 8000
 # 預覽正式網站：http://localhost:8000/site/index.html
 # 預覽瀏覽器即時驗算頁：http://localhost:8000/site/verify.html
 
-# 4. 若有修改 dashboard-src/：Dashboard 領域測試（須 100% PASS，目前 16/16）
+# 4. 若有修改 dashboard-src/：Dashboard 領域測試（須 100% PASS，目前 17/17）
 cd dashboard-src
 npm test
 ```

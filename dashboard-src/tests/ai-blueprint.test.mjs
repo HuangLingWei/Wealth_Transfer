@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { detectUnmaskedPii } from '../src/domain/pii-gateway.js';
 import {
   STAGE_AI_DEEPDIVES,
@@ -73,4 +73,18 @@ test('文件接收：交接 JSON 只含欄位類型，不含原文', () => {
   const json = JSON.stringify(out);
   for (const r of s.redactions) assert.equal(json.includes(r.original), false);
   assert.deepEqual(detectUnmaskedPii(json), []);
+});
+
+test('藍圖寫的測試數與實際一致（新增測試時記得同步更新 ai-blueprint.js）', () => {
+  const dir = new URL('./', import.meta.url);
+  const nodeCount = readdirSync(dir)
+    .filter(f => f.endsWith('.test.mjs'))
+    .reduce((n, f) => n + (readFileSync(new URL(f, dir), 'utf8').match(/^test\(/gm) || []).length, 0);
+  const page = readFileSync(new URL('../src/pages/tests.js', import.meta.url), 'utf8');
+  const list = page.slice(page.indexOf('const CASES_LIST = ['), page.indexOf('];', page.indexOf('const CASES_LIST = [')));
+  const browserCount = (list.match(/^\s+\['/gm) || []).length;
+  const text = getStageAiDeepDive('sandbox').mvpItems.join('');
+  assert.ok(text.includes(`${nodeCount} 項自動化測試`), `自動化測試應為 ${nodeCount} 項`);
+  assert.ok(text.includes(`${browserCount} 項瀏覽器即時驗算`), `瀏覽器驗算應為 ${browserCount} 項`);
+  assert.ok(JSON.stringify(ENTERPRISE_ROADMAP_STEPS).includes('GitHub Pages'));
 });

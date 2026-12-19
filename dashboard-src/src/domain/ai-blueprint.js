@@ -1,3 +1,6 @@
+// 內容取自官方 site/js/domain/ai-blueprint-content.js；
+// 以下兩處改為本版實際數字：stage 3 的測試數（npm test 17 項＋規則驗算測試頁 16 項）、roadmap STEP 01 的部署方式（GitHub Pages）。
+// 新增或刪除測試時，請一併更新這裡的數字（tests/ai-blueprint.test.mjs 會核對）。
 export const STAGE_AI_DEEPDIVES = Object.freeze({
   collect: Object.freeze({
     stageKey: 'collect',
@@ -71,7 +74,7 @@ export const STAGE_AI_DEEPDIVES = Object.freeze({
       '遺產稅級距與特留分絕不能讓 LLM 心算；但算完法規與數字之後的「整體處置策略分析、家族溝通翻譯與跨專業排程」，正是去識別化後交給雲端前沿模型最能替顧問省時的環節。',
     mvpLabel: '4 天 MVP 已完成主體骨架',
     mvpItems: Object.freeze([
-      '民國 115 年純函數確定性算稅引擎（10%/15%/20% 累進、§1030-1、分年贈與上限），通過 35 項自動化與瀏覽器即時驗算。',
+      '民國 115 年純函數確定性算稅引擎（10%/15%/20% 累進、§1030-1、分年贈與上限），通過 17 項自動化測試與「規則驗算測試」頁 16 項瀏覽器即時驗算。',
       '支援跨階段家庭結構調整（子女 0–5 人、有無配偶、配偶婚後財產）與聯動 100% 特留分滑桿，原地局部更新不失焦。',
       '依策略與特留分紅綠燈動態產生合作律師、會計師、公司法務與地政士派工清單。'
     ]),
@@ -150,7 +153,7 @@ export const ENTERPRISE_ROADMAP_STEPS = Object.freeze([
     bullets: Object.freeze([
       '四階段個案留痕資料契約與 CI 自動化 PII／.gov.tw 發布阻擋門檻',
       '民國 115 年確定性遺產稅、§1030-1、動態家庭參數與聯動 100% 特留分引擎',
-      '全文件缺件壓力測試、階段 2 動態紅旗盲區與純靜態 Cloudflare Pages 正式部署'
+      '全文件缺件壓力測試、階段 2 動態紅旗盲區與 GitHub Pages 正式部署（推送後自動測試，失敗即不上線）'
     ])
   }),
   Object.freeze({

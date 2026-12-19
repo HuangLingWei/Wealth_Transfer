@@ -146,7 +146,7 @@ python -m http.server 8000
 由 `.github/workflows/pages.yml` 自動部署，推送到 `develop` 即觸發：
 
 1. 執行網站完成門檻：`validate-and-publish.mjs`、`site/data/` 同步檢查與 44 項 Node 測試。
-2. 在 `dashboard-src/` 執行 `npm ci`、`npm test`（16 項）與 `npm run build`。
+2. 在 `dashboard-src/` 執行 `npm ci`、`npm test`（17 項）與 `npm run build`。
 3. 任何一項失敗就不部署；全部通過才將倉庫內容（含 `site/`）與 Dashboard 建置結果（放到 `dashboard/`）組合後發布。
 
 | 網址路徑 | 內容 |
@@ -164,7 +164,7 @@ python -m http.server 8000
 cd dashboard-src
 npm ci
 npm run dev     # 開發預覽
-npm test        # 16 項領域測試
+npm test        # 17 項領域測試
 ```
 
 ### Static Security Headers (`site/_headers`)
