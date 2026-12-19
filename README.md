@@ -56,6 +56,8 @@ flowchart LR
 ├── AGENTS.md / CLAUDE.md                 # AI Coding Agent 規範總入口（Codex / Claude Code / Antigravity）
 ├── CONTRIBUTING.md                       # 雙開發者與非工程成員 Vibe Coding 協作指南
 ├── .github/workflows/ci.yml              # GitHub Actions 自動化契約、PII、同步與單元測試關卡
+├── .github/workflows/pages.yml           # 推送 develop 時自動測試、建置並發布 GitHub Pages（site/ ＋ dashboard/）
+├── dashboard-src/                        # 顧問後台 Dashboard 原始碼（獨立 Vite 專案，建置後發布為 /dashboard/）
 ├── agents/
 │   ├── knowledge/legal-sources.json      # 13 條台灣 115 年官方原始法源單一真值庫（law.moj.gov.tw）
 │   ├── prompts/01..04.md                 # 本地 AI 四階段標準作業提示詞（extract / valuate / audit / brief）
@@ -137,6 +139,30 @@ python -m http.server 8000
 | Framework preset | `None` |
 | Build command | *(留空或 `exit 0`)* |
 | Build output directory | `site` |
+
+### GitHub Pages（含顧問後台 Dashboard）
+由 `.github/workflows/pages.yml` 自動部署，推送到 `develop` 即觸發：
+
+1. 在 `dashboard-src/` 執行 `npm ci`、`npm test`（測試失敗則不部署）與 `npm run build`。
+2. 將倉庫內容（含 `site/`）與 Dashboard 建置結果（放到 `dashboard/`）組合後發布。
+
+| 網址路徑 | 內容 |
+| :--- | :--- |
+| `/site/` | 原有純靜態展示網站（直接取自倉庫，零建置） |
+| `/dashboard/` | 顧問後台 Dashboard（由 `dashboard-src/` 建置，建置檔不提交進倉庫） |
+
+首次啟用需在倉庫 **Settings → Pages → Source** 選擇 **GitHub Actions**。
+
+> `site/` 仍維持「純靜態零建置」護欄；Vite 只用於獨立的 `dashboard-src/`，不影響 `site/`。
+
+本機開發 Dashboard：
+
+```powershell
+cd dashboard-src
+npm ci
+npm run dev     # 開發預覽
+npm test        # 10 項領域測試
+```
 
 ### Static Security Headers (`site/_headers`)
 隨 `site/` 一併生效於 Cloudflare Pages：

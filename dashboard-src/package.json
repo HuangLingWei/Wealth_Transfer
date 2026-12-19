@@ -1,0 +1,20 @@
+{
+  "name": "chengdian-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "承典家族資產傳承顧問｜SaaS 後台 Dashboard",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build --mode single && node scripts/copy-single.mjs",
+    "build:all": "npm run build && npm run build:single",
+    "preview": "vite preview --port 4173",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "vite": "^7.1.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "license": "MIT"
+}

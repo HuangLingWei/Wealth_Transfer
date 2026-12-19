@@ -1,0 +1,6 @@
+node_modules/
+dist/
+dist-single/
+
+# 單一 HTML 版本（npm run build:single 產出）
+*-Dashboard.html

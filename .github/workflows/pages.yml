@@ -1,0 +1,77 @@
+name: 部署 GitHub Pages（網站與顧問後台 Dashboard）
+
+# 推送到 develop 時自動測試、建置並發布：
+#   /site/       → 原有靜態網站（直接取自倉庫）
+#   /dashboard/  → dashboard-src 以 Vite 建置的顧問後台
+# 需在倉庫 Settings → Pages → Source 選擇「GitHub Actions」。
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 簽出程式碼
+        uses: actions/checkout@v4
+
+      - name: 設定 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: dashboard-src/package-lock.json
+
+      - name: 安裝 Dashboard 套件
+        working-directory: dashboard-src
+        run: npm ci
+
+      - name: 執行 Dashboard 法稅與領域測試（失敗則不部署）
+        working-directory: dashboard-src
+        run: npm test
+
+      - name: 建置 Dashboard
+        working-directory: dashboard-src
+        run: npm run build
+
+      - name: 組合發布內容
+        run: |
+          mkdir -p _pages
+          rsync -a --exclude '.git' --exclude '.github' --exclude 'dashboard-src' --exclude '_pages' ./ _pages/
+          rm -rf _pages/dashboard
+          mkdir -p _pages/dashboard
+          cp -r dashboard-src/dist/. _pages/dashboard/
+
+      - name: 設定 Pages
+        uses: actions/configure-pages@v5
+
+      # 與原本「Deploy from a branch」相同的 Jekyll 處理，網址與行為保持一致
+      - name: 以 Jekyll 產生網站
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./_pages
+          destination: ./_site
+
+      - name: 上傳發布內容
+        uses: actions/upload-pages-artifact@v3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 發布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

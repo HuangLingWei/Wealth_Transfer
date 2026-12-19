@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>承典家族資產傳承顧問｜顧問後台 Dashboard</title>
+  <meta name="description" content="承典家族資產傳承顧問：台灣 3,000 萬～1 億元準高資產家庭傳承顧問工作流。文件盤點、本機個資遮罩、AI 法稅稽核、115 年遺產稅與特留分試算、顧問覆核。" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23152A47'/%3E%3Crect x='4' y='54' width='56' height='4' rx='2' fill='%23C8A23E'/%3E%3Cg fill='none' stroke='%23C8A23E' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M32 12v34M16 20h32M16 20l-6 15h12l-6-15zM48 20l-6 15h12l-6-15zM22 46h20'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">跳至主要內容</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="開啟選單" aria-controls="sidebar" aria-expanded="false">☰</button>
+      <a class="brand" href="#/overview" aria-label="承典家族資產傳承顧問 首頁">
+        <span class="brand-text">承典<span class="brand-en">Wealth Transfer</span></span>
+      </a>
+      <nav id="nav" class="topnav" aria-label="主要導覽"></nav>
+      <div class="topbar-actions">
+        <label class="case-select">
+          <span class="sr-only">切換案例</span>
+          <select id="caseSelect" aria-label="切換案例"></select>
+        </label>
+        <button class="circle-btn" id="searchBtn" aria-label="搜尋頁面（Ctrl+K）" title="搜尋頁面（Ctrl+K）">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="circle-btn" id="themeBtn" aria-label="切換深色模式" title="切換深色模式"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+        <a class="btn-pill" href="#/sandbox">開啟試算沙盤</a>
+      </div>
+    </div>
+  </header>
+  <aside class="drawer-nav" id="sidebar" aria-label="完整導覽">
+    <nav id="drawerNav"></nav>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <main id="main" class="main" tabindex="-1">
+    <div class="loading">載入中…</div>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© 2026 承典家族資產傳承顧問｜雙開發者協作專案</span>
+      <span>本系統僅供前期盤點與溝通試算，非執業律師或會計師正式意見，也非申報依據。</span>
+    </div>
+  </footer>
+  <div id="overlay-root"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
