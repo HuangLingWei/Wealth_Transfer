@@ -80,7 +80,7 @@ flowchart LR
 │       ├── domain/                       # pii-gateway、tax-rules-2026、tax-engine、reserved-share、dispatch-plan
 │       ├── ui/                           # icons（0 emoji + escapeHtml）、citation-drawer
 │       └── features/                     # market-band、collect、agent-audit、advisor-sandbox
-└── tests/                                # Node 22 原生 test runner 自動化測試套件（29 tests）
+└── tests/                                # Node 22 原生 test runner 自動化測試套件（44 tests）
 ```
 
 ---
@@ -118,7 +118,7 @@ python -m http.server 8000
 每次 push 或 Pull Request 至 `main`／`develop`，[`.github/workflows/ci.yml`](.github/workflows/ci.yml) 自動執行三道檢查：
 1. `node agents/scripts/validate-and-publish.mjs` — 確保無 PII 外洩、無斷鏈 `sourceDocId`／`sourceId`、所有法源指向官方 `.gov.tw`。
 2. `git diff --exit-code site/data/` — 確保 `site/data/` 與 `cases/` 及 `legal-sources.json` 保持嚴格同步。
-3. `node --test tests/*.test.mjs` — 執行全部 **29 項自動化測試**：
+3. `node --test tests/*.test.mjs` — 執行全部 **44 項自動化測試**：
 
 | 測試檔案 | 涵蓋驗證重點 | 測試數 |
 | :--- | :--- | :---: |
@@ -128,6 +128,8 @@ python -m http.server 8000
 | `tests/cases-publish.test.mjs` | 雙案例四階段結構建置與發布完整性 | 1 |
 | `tests/tax-engine.test.mjs` | 115 年 10%/15%/20% 累進公式、§1030-1、10 年贈與上限不透支、缺件跳級偏差、特留分與派工 | 10 |
 | `tests/store-router.test.mjs` | 未知 Hash 路由容錯、`localStorage` 遭拒降級、沙盤原地更新不失焦、`escapeHtml` | 6 |
+| `tests/family-segment.test.mjs` | 家庭快篩分群：依序判斷無法表達意願／一方過世／B 急迫型邊界、資產規模只決定建議路線、每個結果附觸發原因 | 8 |
+| `tests/heir-plan.test.mjs` | 繼承人名單調整：新增／移除子女時扣除額與份額同步、顧問方案不低於特留分底線且總額不變、「只留特留分」選項 | 7 |
 
 ---
 
@@ -143,8 +145,9 @@ python -m http.server 8000
 ### GitHub Pages（含顧問後台 Dashboard）
 由 `.github/workflows/pages.yml` 自動部署，推送到 `develop` 即觸發：
 
-1. 在 `dashboard-src/` 執行 `npm ci`、`npm test`（測試失敗則不部署）與 `npm run build`。
-2. 將倉庫內容（含 `site/`）與 Dashboard 建置結果（放到 `dashboard/`）組合後發布。
+1. 執行網站完成門檻：`validate-and-publish.mjs`、`site/data/` 同步檢查與 44 項 Node 測試。
+2. 在 `dashboard-src/` 執行 `npm ci`、`npm test`（10 項）與 `npm run build`。
+3. 任何一項失敗就不部署；全部通過才將倉庫內容（含 `site/`）與 Dashboard 建置結果（放到 `dashboard/`）組合後發布。
 
 | 網址路徑 | 內容 |
 | :--- | :--- |

@@ -32,6 +32,16 @@ jobs:
           cache: npm
           cache-dependency-path: dashboard-src/package-lock.json
 
+      # 網站（site/）的完成門檻：與 ci.yml 相同，任何一項失敗就不部署
+      - name: 網站：契約驗證、PII 阻擋與 site/data/ 發布
+        run: node agents/scripts/validate-and-publish.mjs
+
+      - name: 網站：確認 site/data/ 已與 cases/ 及法源庫同步
+        run: git diff --exit-code site/data/
+
+      - name: 網站：執行全套法稅與安全單元測試
+        run: node --test tests/*.test.mjs
+
       - name: 安裝 Dashboard 套件
         working-directory: dashboard-src
         run: npm ci

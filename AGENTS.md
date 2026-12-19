@@ -20,6 +20,7 @@
 | 編修簡報大綱、Demo 影片腳本、分工矩陣或填入真實試用回饋 | `docs/05-Demo展示與團隊分工紀錄.md` | 對齊 7 頁簡報、4 分鐘錄影分鏡、雙開發者分工與三層備援 SOP |
 | 檢視或更新 1 頁系統邊界說明與 5 張關鍵截圖規格 | `docs/06-系統邊界說明與關鍵截圖.md` | 明確揭露資料風險、5 大錯誤／缺件情境與非執業法律意見邊界 |
 | 查閱完整定案系統規格（含已決策之設計取捨） | `docs/superpowers/specs/2026-12-06-wealth-transfer-demo-design.md` | 衝突時以此份已核准規格書為最終依據 |
+| 修改顧問後台 Dashboard（`/dashboard/`）的頁面、樣式或互動 | `dashboard-src/README.md` | 了解 15 個分頁結構、建置指令與自動部署方式 |
 
 ## 3. 專案架構與「唯一正確修改位置」地圖（Single Source of Truth）
 本網站採「**資料源（`cases/`、`agents/`）→ 確定性檢核發布 → 純靜態前端（`site/`）**」單向資料流。請務必在正確位置修改：
@@ -32,9 +33,11 @@
 | PII 個資偵測與預脫敏規則 | `site/js/domain/pii-gateway.js` | 前後端共用（被階段 2 實測盒、`redact-raw.mjs`、`validate-and-publish.mjs` 共同引用） |
 | 網站頁面版型與三階段互動畫面 | `site/index.html`、`site/css/style.css`、`site/js/features/`（`market-band`、`collect`、`agent-audit`、`advisor-sandbox`） | 保持原生 HTML/CSS/Vanilla ESM；階段 3 維持 `canPatchSandboxInPlace` 原地更新防滑桿失焦 |
 | 頁面狀態、Hash 路由與側欄 | `site/js/core/`（`store.js`、`router.js`、`content-loader.js`）、`site/js/ui/` | 保留 `getSafeStorage` 容錯與 `escapeHtml()` 跳脫 |
+| 顧問後台 Dashboard（線上 `/dashboard/`） | `dashboard-src/`（獨立 Vite 專案：`src/pages/` 分頁、`src/core/` 狀態與 UI、`src/domain/` 規則、`src/data/` 資料） | 改完執行 `cd dashboard-src` 後 `npm test`；推送 `develop` 由 `.github/workflows/pages.yml` 自動建置部署，**勿提交 `dist/`**。注意：`src/domain/`、`src/data/` 目前是官方最新版副本，與 `site/` 版本尚未統一，修改算稅規則或案例時須同時檢查兩處 |
 
 ## 4. 不可逾越之專案護欄（Hard Guardrails）
 - **純靜態零建置**：`site/` 僅使用原生 HTML5 + CSS3 + Vanilla ECMAScript Modules，對應 Cloudflare Pages（Build output directory：`site`）；保持零後端伺服器、零資料庫、零建置工具（不執行 `npm install` 引入 React/Vite/Tailwind）、零線上付費 LLM API。
+  - 此護欄僅適用 `site/`。`dashboard-src/` 是經團隊確認的獨立 Vite 專案，可使用 `npm`；但**不得**把任何建置工具或套件引入 `site/`。
 - **100% 台灣在地化**：所有文案、案例與法條皆採台灣白話與民國 115 年（2026）法規，聚焦台灣本土家庭與中小企業傳承，不混入外國稅法或陌生外商術語。
 - **兩段式資安防線**：Demo 期採「本機純程式預脫敏（`agents/scripts/redact-raw.mjs`）→ AI 語意整理 → 確定性公式算稅」；正式商轉採金融業合規之 **AWS Bedrock 零資料留存私有通道（VPC）＋ PII 遮罩閘道**。所有案例檔案均須使用虛構脫敏值（如 `A123***789`、`004-****-8901`），並經 `validate-and-publish.mjs` 阻擋實格式個資與非政府 `.gov.tw` 網址。
 - **零幻覺算稅與法務邊界**：所有稅額、流動性缺口、缺件誤差與特留分數字一律由 `site/js/domain/` 確定性規則計算並經測試驗證；所有畫面與報告保留「前期盤點與溝通輔助，非執業律師／會計師正式意見」免責聲明。
@@ -55,11 +58,17 @@
 # 1. 契約驗證、PII 個資阻擋掃描、官方 .gov.tw 網址檢查並發布至 site/data/（須 exit 0）
 node agents/scripts/validate-and-publish.mjs
 
-# 2. 執行全套自動化驗算與單元測試（須 100% PASS，目前 29/29）
+# 2. 執行全套自動化驗算與單元測試（須 100% PASS，目前 44/44）
 node --test tests/*.test.mjs
 
 # 3. 本機靜態伺服器預覽（ES Modules 須透過 HTTP 開啟，勿直接雙擊 file://）
 python -m http.server 8000
 # 預覽正式網站：http://localhost:8000/site/index.html
 # 預覽瀏覽器即時驗算頁：http://localhost:8000/site/verify.html
+
+# 4. 若有修改 dashboard-src/：Dashboard 領域測試（須 100% PASS，目前 10/10）
+cd dashboard-src
+npm test
 ```
+
+推送到 `develop` 後，`.github/workflows/pages.yml` 會再自動執行上述第 1、2、4 項檢查；任何一項失敗就不會部署到 GitHub Pages。

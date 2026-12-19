@@ -39,4 +39,24 @@ python -m http.server 8000
 - 驗算測試頁：`http://localhost:8000/site/verify.html`
 
 ### 步驟 5：用繁體中文提交
-確認畫面與 29 項測試都沒問題後，請 AI 幫你用繁體中文寫 commit 訊息並推送到 `develop` 分支（GitHub Actions 也會再自動幫我們雙重檢查一次）。
+確認畫面與 44 項測試都沒問題後，請 AI 幫你用繁體中文寫 commit 訊息並推送到 `develop` 分支（GitHub Actions 也會再自動幫我們雙重檢查一次）。
+
+## 修改顧問後台 Dashboard（`/dashboard/`）
+
+Dashboard 的原始碼在 `dashboard-src/`，是獨立的 Vite 專案（`site/` 仍維持零建置，兩者互不影響）。
+
+```powershell
+cd dashboard-src
+npm ci          # 第一次或套件有變動時
+npm run dev     # 開發預覽，存檔後畫面自動更新
+npm test        # Dashboard 領域測試（目前 10 項）
+```
+
+## 網站怎麼上線（自動部署）
+
+推送到 `develop` 後，`.github/workflows/pages.yml` 會自動：
+
+1. 跑個案驗證、網站 44 項測試與 Dashboard 10 項測試；**任何一項失敗就不會上線**。
+2. 建置 Dashboard，連同 `site/` 一起發布到 GitHub Pages。
+
+大約 1～2 分鐘後網站就會更新，進度可在 GitHub 倉庫的 **Actions** 分頁查看。不需要手動複製任何建置檔。
