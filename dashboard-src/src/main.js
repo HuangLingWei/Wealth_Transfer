@@ -1,6 +1,7 @@
 import './styles.css';
 import { state, update, subscribe, CASES, scenario } from './core/store.js';
 import { esc, openOverlay, closeOverlay, toast } from './core/ui.js';
+import './core/ai-deepdive.js'; // 註冊「本階段 AI 落地深化」視窗
 
 // 路由表：每頁獨立模組，正式建置時按需載入（code splitting）
 export const ROUTES = [
@@ -12,8 +13,10 @@ export const ROUTES = [
   { group: '傳承工作流', path: 'reserved', title: '特留分檢核', ico: '⚖', load: () => import('./pages/reserved.js') },
   { group: '傳承工作流', path: 'dispatch', title: '跨專業派工', ico: '⇄', load: () => import('./pages/dispatch.js') },
   { group: '傳承工作流', path: 'personal', title: '我的試算', ico: '✎', load: () => import('./pages/personal.js') },
+  { group: '本機工作台', path: 'intake', title: '文件接收與證據鏈', ico: '⇣', load: () => import('./pages/intake.js') },
   { group: '本機工作台', path: 'batches', title: '稽核批次交接', ico: '⇅', load: () => import('./pages/batches.js') },
   { group: '本機工作台', path: 'review', title: '顧問覆核報告', ico: '✔', load: () => import('./pages/review.js') },
+  { group: '資料與驗證', path: 'blueprint', title: 'AI 架構與落地藍圖', ico: '◇', load: () => import('./pages/blueprint.js') },
   { group: '資料與驗證', path: 'market', title: '市場數據', ico: '▲', load: () => import('./pages/market.js') },
   { group: '資料與驗證', path: 'sources', title: '法源索引', ico: '§', load: () => import('./pages/sources.js') },
   { group: '資料與驗證', path: 'tests', title: '規則驗算測試', ico: '✓', load: () => import('./pages/tests.js') },
@@ -38,8 +41,8 @@ const TOPNAV = [
   { path: 'collect' },
   { path: 'audit' },
   { path: 'sandbox' },
-  { label: '工作台', items: ['reserved', 'dispatch', 'personal', 'batches', 'review'] },
-  { label: '⋯', aria: '更多頁面', items: ['market', 'sources', 'tests', 'compare', 'settings'] }
+  { label: '工作台', items: ['reserved', 'dispatch', 'personal', 'intake', 'batches', 'review'] },
+  { label: '⋯', aria: '更多頁面', items: ['blueprint', 'market', 'sources', 'tests', 'compare', 'settings'] }
 ];
 const byPath = p => ROUTES.find(r => r.path === p);
 let openMenu = null;

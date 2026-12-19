@@ -418,3 +418,49 @@ kbd { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--borde
   .card { box-shadow: none; break-inside: avoid; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ===== AI 落地深化視窗、AI 藍圖頁、文件接收證據鏈 ===== */
+.btn-ai { border-color: var(--ink); }
+.btn-ai::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+.modal-wide { width: min(980px, calc(100% - 32px)); }
+.overlay-head h2 { margin: 6px 0 0; font-size: 22px; line-height: 1.4; }
+.ai-dd-summary { color: var(--ink-2); line-height: 1.8; margin: 14px 0 18px; }
+.ai-dd-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; }
+.ai-dd-col { background: var(--surface-2); border-radius: 16px; padding: 18px; }
+.ai-dd-list { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; line-height: 1.7; font-size: 14.5px; }
+.ai-dd-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.ai-dd-card .row { gap: 8px; align-items: flex-start; }
+.ai-dd-card p { margin: 6px 0 0; font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.ai-dd-list code, .ai-dd-summary code, .bp-table code { font-family: var(--mono); font-size: 0.92em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+.bp-tab { display: flex; flex-direction: column; gap: 2px; }
+.bp-tab small { font-size: 12.5px; color: var(--muted); font-weight: 400; }
+.bp-table td { vertical-align: top; line-height: 1.7; }
+.bp-code { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: var(--bg); font-family: var(--mono); font-size: 12.5px; margin-right: 8px; }
+.bp-roadmap { position: relative; }
+.bp-step { position: relative; }
+.bp-step h3 { margin: 12px 0 4px; font-size: 18px; }
+.bp-arrow { position: absolute; right: -17px; top: 50%; transform: translateY(-50%); z-index: 1; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); border: 1px solid var(--border-2); font-size: 13px; }
+.bp-role h3 { margin: 12px 0 2px; font-size: 17px; }
+.bp-role p { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.bp-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--gold-soft); font-size: 18px; }
+.g-2-1 { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+.intake-steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 0; margin: 0 0 20px; }
+.intake-steps li { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 12px; background: var(--surface-2); color: var(--muted); font-size: 14px; font-weight: 500; }
+.intake-steps b { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border-2); font-size: 12.5px; flex: none; }
+.intake-steps li.now { background: var(--ink); color: var(--bg); }
+.intake-steps li.now b { border-color: var(--bg); }
+.intake-steps li.done { color: var(--ok); background: var(--ok-soft); }
+.intake-steps li.done b { border-color: var(--ok); }
+.intake-sample { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px dashed var(--border-2); border-radius: 14px; cursor: grab; background: var(--surface-2); }
+.intake-doc-ico { display: grid; place-items: center; width: 40px; height: 48px; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); font-size: 18px; }
+.intake-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.intake-cat { padding: 12px; border-radius: 12px; border: 1px solid var(--border-2); background: var(--surface); cursor: pointer; font-size: 14px; font-weight: 500; color: var(--ink); text-align: left; }
+.intake-cat:hover, .intake-cat.drop { border-color: var(--ink); }
+.intake-cat[aria-pressed='true'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.intake-pre { white-space: pre-wrap; background: var(--surface-2); border-radius: 14px; padding: 16px; font-size: 14px; line-height: 1.8; font-family: var(--mono); min-height: 170px; margin: 0; }
+.intake-pre mark { background: var(--gold-soft); color: var(--ink); border-radius: 4px; padding: 0 3px; outline: 1px solid #f0dfa8; }
+@media (max-width: 960px) {
+  .ai-dd-grid, .g-2-1 { grid-template-columns: 1fr; }
+  .intake-steps { grid-template-columns: repeat(2, 1fr); }
+  .bp-arrow { display: none; }
+}

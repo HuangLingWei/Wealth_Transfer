@@ -1,5 +1,6 @@
 import { scenario, markTour } from '../core/store.js';
 import { esc, fmt, wan, LEVEL, pageHead, srcButtons } from '../core/ui.js';
+import { aiDeepDiveButton } from '../core/ai-deepdive.js';
 import { redactPiiText } from '../domain/pii-gateway.js';
 
 const TABS = [
@@ -92,7 +93,7 @@ export function render(el) {
 
   el.innerHTML = `
     ${pageHead('STAGE 2', '本機 AI 法稅稽核', '文件先在本機遮罩，再交離線 AI 稽核：整理證據、初篩紅旗並連結官方法源；金額由確定性規則計算，顧問覆核判斷。公開站未串接即時 AI。',
-      '<a class="btn" href="#/batches">稽核批次交接</a><a class="btn btn-primary" href="#/sandbox">下一步：顧問沙盤 →</a>')}
+      `${aiDeepDiveButton('audit')}<a class="btn" href="#/intake">文件接收與證據鏈</a><a class="btn" href="#/batches">稽核批次交接</a><a class="btn btn-primary" href="#/sandbox">下一步：顧問沙盤 →</a>`)}
     <section class="grid g-4">
       <div class="card kpi danger"><div class="kpi-label">高風險紅旗</div><div class="kpi-value num">${counts.danger}</div></div>
       <div class="card kpi"><div class="kpi-label">缺件盲區</div><div class="kpi-value num">${counts.blindspot}</div></div>

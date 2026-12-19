@@ -1,5 +1,6 @@
 import { update, scenario, DEFAULT_SANDBOX, snapshot, restore, markTour } from '../core/store.js';
 import { esc, fmt, wan, signed, pageHead, srcButtons, toast } from '../core/ui.js';
+import { aiDeepDiveButton } from '../core/ai-deepdive.js';
 import { TAX_RULES_2026 } from '../domain/tax-rules-2026.js';
 import { calculateEstateScenario } from '../domain/tax-engine.js';
 
@@ -29,7 +30,7 @@ export function render(el) {
 
   el.innerHTML = `
     ${pageHead('STAGE 3', '資深顧問試算沙盤', '調整策略與家庭條件，稅額、現金缺口與特留分由 115 年確定性規則即時重算，同樣輸入永遠得到同樣結果。',
-      `<button class="btn" id="resetOpt">還原基準</button><button class="btn btn-gold" id="applyAll">套用完整建議</button>`)}
+      `${aiDeepDiveButton('sandbox')}<button class="btn" id="resetOpt">還原基準</button><button class="btn btn-gold" id="applyAll">套用完整建議</button>`)}
 
     ${delta.hasMissingDocs ? `<div class="alert alert-danger" role="alert"><strong>缺件警報：依手上文件試算 ${wan(display.taxWan)}，全件基準 ${wan(complete.taxWan)}（差額 ${signed(delta.taxDiffWan)} 萬）</strong>
       ${delta.warnings.map(w => `<p>• ${esc(w)}</p>`).join('')}

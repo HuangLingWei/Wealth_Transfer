@@ -1,5 +1,6 @@
 import { update, scenario, snapshot, restore, markTour } from '../core/store.js';
 import { esc, wan, signed, pageHead, openOverlay, toast } from '../core/ui.js';
+import { aiDeepDiveButton } from '../core/ai-deepdive.js';
 
 let filter = 'all';
 let view = 'cards';
@@ -54,7 +55,7 @@ export function render(el) {
 
   el.innerHTML = `
     ${pageHead('STAGE 1', '客戶文件盤點', `${esc(caseData.shortLabel)}：每份文件附台灣在地線上調閱管道（集保 e 手掌握、保險存摺、地政電子謄本、國稅局歸戶清單），目標把 2～3 週準備期壓縮到 1～2 天。任一文件可反選為「未繳交」測試缺件衝擊。`,
-      `${classic ? '<button class="btn btn-gold" id="classic">一鍵測試經典漏件</button>' : ''}<button class="btn" id="fillAll" ${missing.length ? '' : 'disabled'}>全部補齊</button>`)}
+      `${aiDeepDiveButton('collect')}${classic ? '<button class="btn btn-gold" id="classic">一鍵測試經典漏件</button>' : ''}<button class="btn" id="fillAll" ${missing.length ? '' : 'disabled'}>全部補齊</button>`)}
 
     <section class="grid g-4">
       <div class="card kpi"><div class="kpi-label">已繳交</div><div class="kpi-value num">${caseData.documents.length - missing.length}<small>/ ${caseData.documents.length}</small></div></div>
